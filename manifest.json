@@ -1,0 +1,69 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": {
+      "bytes": 6209,
+      "sha256": "9bd7a5ba24b19cc5af7516e21a93bab3a1d8d98686a63bc3c63bd04918fa4831"
+    },
+    "artifacts/01_clean_tts.wav": {
+      "bytes": 232748,
+      "sha256": "bee3254fa24a37f5e82e0040b89dcc0a8028f078572e7ca95795121d2cbef230"
+    },
+    "artifacts/02_noisy_input.wav": {
+      "bytes": 232748,
+      "sha256": "a7cd1375dca218b1295145753331059e25c3a8e599c5d52cd12c8fdd7aff2925"
+    },
+    "artifacts/02_noisy_spec.png": {
+      "bytes": 355659,
+      "sha256": "f0d017739bd67acbd42fddb653b0f2387404e39d220794a0c2ff02b7b7e6f004"
+    },
+    "artifacts/03_denoised.wav": {
+      "bytes": 232748,
+      "sha256": "78815f523051cb030c762078855d722a8c786064624629337bca21ca8719eaec"
+    },
+    "artifacts/03_denoised_spec.jpg": {
+      "bytes": 205415,
+      "sha256": "234dbdbffaa66c8f2c6334d31c6e4bd4e487e3ac97298d892d0b49a953203219"
+    },
+    "artifacts/04_birds.wav": {
+      "bytes": 232748,
+      "sha256": "69a78ef282f86cb388d12c9577910922c6970d297bd9418d0eb1da4f2fe88e0a"
+    },
+    "artifacts/04_birds_spec.jpg": {
+      "bytes": 229332,
+      "sha256": "f44c42174998a7934f893f4adb8fa141919cbc17c21e22122c5182ace7a972b5"
+    },
+    "artifacts/05_box_not.png": {
+      "bytes": 212681,
+      "sha256": "38da2caca8f681370ec4bb1b0497d18c26144e8b3819d231391e5108169ff2df"
+    },
+    "artifacts/05_deleted_not.wav": {
+      "bytes": 232748,
+      "sha256": "a0017ad4a7cbe786b25ae3b20a025ea428eb7dc1a16989634e7f6734defe82d6"
+    },
+    "artifacts/05_deleted_not_spec.jpg": {
+      "bytes": 195027,
+      "sha256": "d051acbf09feeb8d87bad343c30c0f6c9bd598e501084134564e73273704f260"
+    },
+    "artifacts/meta.json": {
+      "bytes": 199,
+      "sha256": "069a660fcd260bd799273c4ec88c7ff0a1f44b5722973f187e6e6010508ea8bd"
+    },
+    "gemini_client.py": {
+      "bytes": 7279,
+      "sha256": "96a2e6b4b5212f3a554f61e69260a0fa8a2833a9c26c6b7773a6e42f0cee5910"
+    },
+    "prompts.json": {
+      "bytes": 3292,
+      "sha256": "a9b8839cd2ec2d0a367521f20b46effd33347c9e87b88fe81b691c121dde1d8d"
+    },
+    "spectrogram_lab.py": {
+      "bytes": 13856,
+      "sha256": "478ab96e59ce582b285f6e39ff109fbc566de7391b56a9cdc37eef1a1784b954"
+    },
+    "verify_from_images.py": {
+      "bytes": 2254,
+      "sha256": "80e6caefe63abf9a3b8cd3fe65d516500e1cc0ff24559cf13fc8c106d8f5e85c"
+    }
+  }
+}

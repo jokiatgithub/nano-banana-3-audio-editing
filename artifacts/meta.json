@@ -1,0 +1,12 @@
+{
+  "sr": 16000,
+  "n_fft": 1024,
+  "hop": 128,
+  "db_min": -65.0,
+  "db_max": 0.0,
+  "ref_max": 70.77032538900905,
+  "width": 910,
+  "height": 512,
+  "num_samples": 116352,
+  "duration_sec": 7.272
+}

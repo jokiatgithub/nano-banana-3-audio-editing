@@ -1,0 +1,67 @@
+{
+  "experiment": "Fight Club Spectrogram Audio Editing with Nano Banana 3",
+  "date": "2026-12-09",
+  "inspiration": [
+    "https://x.com/rikard_io/status/2130413584966365362",
+    "https://x.com/anion_ex/status/2130544415945216059"
+  ],
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "text": "Welcome to Fight Club. The first rule of Fight Club is, you do not talk about Fight Club."
+  },
+  "noise_injection": {
+    "type": "Gaussian broadband white noise",
+    "snr_db": 10.0,
+    "seed": 7
+  },
+  "spectrogram_encoding": {
+    "sr": 16000,
+    "n_fft": 1024,
+    "hop": 128,
+    "db_min": -65.0,
+    "db_max": 0.0,
+    "ref_max": 70.77032538900905,
+    "width": 910,
+    "height": 512,
+    "num_samples": 116352,
+    "duration_sec": 7.272
+  },
+  "nano_banana_3_edits": [
+    {
+      "step": 1,
+      "name": "remove_white_noise",
+      "model": "gemini-nano-banana-3",
+      "aspect_ratio": "16:9",
+      "input": "artifacts/02_noisy_spec.png",
+      "output": "artifacts/03_denoised_spec.jpg",
+      "prompt": "This is a grayscale FFT audio spectrogram image. Remove all background white noise so the empty background becomes pure black, while keeping all human voice harmonic bands and faint vertical speech consonants intact in their exact positions. Keep the exact same grayscale style, scale, time alignment, and framing with no text, axes, or borders."
+    },
+    {
+      "step": 2,
+      "name": "paint_5_bird_chirps",
+      "model": "gemini-nano-banana-3",
+      "aspect_ratio": "16:9",
+      "input": "artifacts/03_denoised_spec.jpg",
+      "output": "artifacts/04_birds_spec.jpg",
+      "prompt": "This is a grayscale FFT audio spectrogram image where vertical axis is frequency (0 to 8 kHz from bottom to top) and horizontal axis is time (left to right). Keep all existing human voice harmonics in the lower half completely unchanged and untouched. In the upper black frequency region (the top half of the image, corresponding to 3.5 to 7 kHz), paint five distinct, crisp, bright white short curved bird chirp strokes spaced across the timeline, including chirps during the silent pauses around 20% and 56% from the left. Each chirp should look like a realistic thin sweeping arc or frequency-modulated curve of real songbird chirps in an FFT spectrogram. Keep the background pure pitch black with the exact same grayscale style, alignment, and 16:9 framing, and add no text, axes, or borders."
+    },
+    {
+      "step": 3,
+      "name": "delete_not_and_stitch",
+      "model": "gemini-nano-banana-3",
+      "aspect_ratio": "16:9",
+      "box_interval_sec": [
+        5.06,
+        5.35
+      ],
+      "box_freq_hz": [
+        0,
+        4000
+      ],
+      "input": "artifacts/05_box_not.png",
+      "output": "artifacts/05_deleted_not_spec.jpg",
+      "prompt": "Remove the purple box and completely cut out the vertical white speech pillar inside it (like removing a vertical strip from a film reel), then slide all the speech pillars to the right of the box leftward by the width of the removed box so the speech before and after touches smoothly with no black gap between them, leaving extra black silence at the far right edge instead. Keep the five upper white bird chirps and all other speech intact on a pure black background."
+    }
+  ]
+}
